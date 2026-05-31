@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<ruleset name="Pixel for OpenAI Ads">
+    <description>WordPress Coding Standards for Pixel for OpenAI Ads.</description>
+
+    <file>.</file>
+
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/tests/e2e/*</exclude-pattern>
+    <exclude-pattern>*/build/*</exclude-pattern>
+
+    <arg value="sp"/>
+    <arg name="basepath" value="./"/>
+    <arg name="extensions" value="php"/>
+    <arg name="parallel" value="8"/>
+
+    <config name="testVersion" value="8.0-"/>
+    <config name="minimum_supported_wp_version" value="6.0"/>
+
+    <rule ref="WordPress">
+        <!-- We use `Class_Name` naming inside `class-*.php` files; standard WP plugin pattern. -->
+        <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+
+        <!-- Pedantic docs sniffs from the Squiz standard. WP core itself doesn't
+             pass these; they're not actually required by wp.org reviewers.
+             We use selective inline PHPDoc where it helps humans, not where a
+             linter demands it for boilerplate getters/setters. -->
+        <exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+        <exclude name="Squiz.Commenting.VariableComment.Missing"/>
+        <exclude name="Squiz.Commenting.ClassComment.Missing"/>
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamTag"/>
+        <exclude name="Squiz.Commenting.FunctionComment.WrongStyle"/>
+        <exclude name="Generic.Commenting.DocComment.MissingShort"/>
+    </rule>
+
+    <rule ref="PHPCompatibilityWP"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="pixel-for-openai-ads"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>

@@ -1,0 +1,27 @@
+# Composer
+/vendor/
+composer.lock
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+/build/
+
+# WordPress test scaffolding
+/wp-content/
+/tmp/wordpress*/
+
+# Node / Playwright
+/node_modules/
+/playwright-report/
+/test-results/
+
+# Plugin packaging
+/dist/
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
