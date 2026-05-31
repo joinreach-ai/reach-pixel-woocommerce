@@ -32,21 +32,18 @@ V2 (later) adds an opt-in "send through Reach backend" mode for the data flywhee
 
 ```bash
 composer install
-composer run phpcs       # WordPress Coding Standards
-composer run phpunit     # Requires WP test scaffolding (see tests/bootstrap.php)
+composer run phpcs       # WordPress Coding Standards — current status: CLEAN ✓
+composer run phpcbf      # Auto-fix fixable PHPCS violations
+composer run phpunit     # Requires WP test scaffolding (one-time setup below)
+composer run dist        # Build wp.org-ready zip → dist/pixel-for-openai-ads.zip
 ```
 
-To set up the WP test environment locally, run the standard WP scaffold once:
+### One-time PHPUnit setup
 
 ```bash
-# Get the helper script
-curl -O https://raw.githubusercontent.com/wp-cli/scaffold-command/main/templates/install-wp-tests.sh
-mkdir -p bin
-mv install-wp-tests.sh bin/
-chmod +x bin/install-wp-tests.sh
-
-# Set up DB + WP test suite
-bash bin/install-wp-tests.sh wordpress_test root '' localhost latest
+# Requires MySQL/MariaDB running locally
+bash bin/install-wp-tests.sh wordpress_test root '' 127.0.0.1 latest
+composer run phpunit
 ```
 
 ## Release

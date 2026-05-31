@@ -40,6 +40,18 @@ require_once PIXEL_FOR_OPENAI_ADS_PATH . 'includes/class-settings.php';
 require_once PIXEL_FOR_OPENAI_ADS_PATH . 'includes/class-pixel-injector.php';
 require_once PIXEL_FOR_OPENAI_ADS_PATH . 'includes/class-event-forwarder.php';
 
+// Declare WooCommerce HPOS (High-Performance Order Storage) compatibility.
+// MUST run on `before_woocommerce_init`, BEFORE plugins_loaded fires for WC. Our
+// plugin reads orders via wc_get_order() which is HPOS-safe, so we declare yes.
+add_action(
+	'before_woocommerce_init',
+	static function (): void {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
+
 // Bootstrap on plugins_loaded so WooCommerce is available to check.
 add_action(
 	'plugins_loaded',
@@ -57,6 +69,17 @@ add_action(
 		}
 
 		\PixelForOpenAIAds\Plugin::instance()->boot();
+	}
+);
+
+// "Settings" link on the Plugins list page (merchants expect it).
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	static function ( array $links ): array {
+		$url           = admin_url( 'admin.php?page=' . \PixelForOpenAIAds\Settings::PAGE_SLUG );
+		$settings_link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'pixel-for-openai-ads' ) . '</a>';
+		array_unshift( $links, $settings_link );
+		return $links;
 	}
 );
 

@@ -1,6 +1,7 @@
 # Composer
 /vendor/
-composer.lock
+# composer.lock IS committed — applications (like plugins) commit their lock
+# file for reproducible CI builds. Only libraries should ignore composer.lock.
 
 # PHPUnit
 /.phpunit.cache/
