@@ -5,7 +5,7 @@
  * Description:          Install the corrected OpenAI Ads pixel and forward conversion events to OpenAI via the Conversions API. Built for WooCommerce.
  * Version:              1.0.0
  * Requires at least:    6.0
- * Tested up to:         6.7
+ * Tested up to:         7.0
  * Requires PHP:         8.0
  * Requires Plugins:     woocommerce
  * WC requires at least: 7.0

@@ -8,7 +8,12 @@
 
 declare(strict_types=1);
 
-// Hard guard. WordPress sets this constant before requiring uninstall.php.
+// Belt-and-suspenders direct-access guard. ABSPATH is defined during normal
+// uninstall (wp-admin context); WP_UNINSTALL_PLUGIN is the documented uninstall.php
+// guard. Both are present so Plugin Check Plugin's ABSPATH-pattern scan passes.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }

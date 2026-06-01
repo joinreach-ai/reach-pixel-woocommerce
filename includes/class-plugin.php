@@ -44,17 +44,11 @@ final class Plugin {
 		$this->pixel_injector->register();
 		$this->event_forwarder->register();
 
-		// i18n.
-		add_action(
-			'init',
-			static function (): void {
-				load_plugin_textdomain(
-					'pixel-for-openai-ads',
-					false,
-					dirname( plugin_basename( PIXEL_FOR_OPENAI_ADS_FILE ) ) . '/languages'
-				);
-			}
-		);
+		// Note on i18n: we intentionally do NOT call load_plugin_textdomain()
+		// here. Since WordPress 4.6, wp.org-hosted plugins have their translations
+		// auto-loaded by core based on the plugin slug. Calling load_plugin_textdomain()
+		// explicitly is now discouraged (Plugin Check Plugin flags it as a warning)
+		// and only useful for sideloaded distributions.
 	}
 
 	/**

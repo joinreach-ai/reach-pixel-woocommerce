@@ -47,6 +47,8 @@ jobs:
           extensions: mysqli
       - name: Install dependencies
         run: composer install --no-progress --prefer-dist
+      - name: Install subversion (ubuntu-latest no longer ships svn)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion
       - name: Install WP test scaffolding
         run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest
       - name: Run PHPUnit
