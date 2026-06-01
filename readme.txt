@@ -23,6 +23,9 @@ Pixel for OpenAI Ads gives WooCommerce merchants accurate conversion tracking fo
 * Forwards page views, product views, add-to-carts, checkout starts, and orders
 * Same `event_id` on browser + server events so OpenAI deduplicates correctly
 * Uses Action Scheduler (bundled with WooCommerce) for retry-on-failure event delivery
+* "Test Connection" button in settings — validate your Pixel ID + CAPI key in one click
+* "Recent Activity" panel — see the last 10 events delivered, queued, or failed
+* HPOS (custom orders table) compatible — works with modern WooCommerce
 * Lightweight: no external dependencies beyond what WooCommerce already loads
 
 **Setup (~2 minutes):**
@@ -31,6 +34,24 @@ Pixel for OpenAI Ads gives WooCommerce merchants accurate conversion tracking fo
 2. Go to WooCommerce → Pixel for OpenAI Ads
 3. Paste your OpenAI Pixel ID and CAPI key (both from ads.openai.com → Data Sources → Pixels)
 4. Done
+
+== Installation ==
+
+1. From your WordPress admin, go to **Plugins → Add New** and search for "Pixel for OpenAI Ads", or upload the `.zip` directly.
+2. Activate the plugin.
+3. Go to **WooCommerce → Pixel for OpenAI Ads**.
+4. Paste your OpenAI Pixel ID and CAPI key (both from ads.openai.com → Data Sources → Pixels), then click **Save Changes**.
+5. Click **Send Test Event** to verify your credentials connect successfully.
+
+Events will fire automatically the next time a customer visits a product page, adds to cart, starts checkout, or completes an order.
+
+= Storing the CAPI key in wp-config.php (optional) =
+
+If you prefer to keep secrets out of the database, define `PIXEL_OPENAI_CAPI_KEY` in your `wp-config.php` before the `/* That's all, stop editing! */` line:
+
+`define( 'PIXEL_OPENAI_CAPI_KEY', 'your-key-here' );`
+
+When this constant is defined, the plugin reads the key from it and the CAPI Key field on the settings page becomes disabled.
 
 == External Services ==
 
@@ -81,10 +102,20 @@ Yes. Server-side events fire from PHP regardless of page-cache state. Client-sid
 
 The plugin itself stores no customer PII. It sends aggregate order and event data to OpenAI per OpenAI's data handling terms. Merchants are responsible for disclosing OpenAI's conversion-tracking as part of their own privacy policy and cookie consent flows.
 
+== Screenshots ==
+
+1. The plugin settings page under WooCommerce → Pixel for OpenAI Ads. Configure your Pixel ID and CAPI key, test the connection, and review the last 10 events delivered.
+2. The plugin appears in the Plugins list with a quick "Settings" shortcut.
+3. The Test Connection button validates your CAPI credentials with a single click — no need to place a real order to verify the integration.
+
 == Changelog ==
 
 = 1.0.0 =
 * Initial release. Corrected pixel snippet + WooCommerce CAPI event forwarding.
+* HPOS (custom orders table) compatibility.
+* Test Connection button for one-click CAPI credential validation.
+* Recent Activity panel showing the last 10 events delivered, queued, or failed.
+* `PIXEL_OPENAI_CAPI_KEY` constant in wp-config.php as an alternative to storing the key in wp_options.
 
 == Upgrade Notice ==
 
